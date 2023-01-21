@@ -14,11 +14,11 @@ Before discusing step size tunning firts we need to understand how step is propo
 
 According to **[3]** (Section 3.2.1), global step size should be equal to 2.38^2/N_params. Keep in mind this refers to global step scale for a given covariance object like xsec covariance or detector covariance.
 
-## Adaptive
+## Adaptive MCMC
 
 ##References
-[1]
-[2]
-[3] https://asp-eurasipjournals.springeropen.com/track/pdf/10.1186/s13634-020-00675-6.pdf 
+[1] <br />
+[2] <br />
+[3] https://asp-eurasipjournals.springeropen.com/track/pdf/10.1186/s13634-020-00675-6.pdf  <br />
 
 If you have complaints blame: Kamil Skwarczynski

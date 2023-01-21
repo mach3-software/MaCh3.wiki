@@ -16,7 +16,7 @@ According to **[3]** (Section 3.2.1), global step size should be equal to 2.38^2
 
 ## Adaptive MCMC <br />
 
-##References <br />
+## References <br />
 [1] <br />
 [2] <br />
 [3] https://asp-eurasipjournals.springeropen.com/track/pdf/10.1186/s13634-020-00675-6.pdf  <br />

@@ -20,12 +20,12 @@ If your autocorrelation looks like this you really should increase step size: <b
 Example of well-tuned step scale (colours represent chains which have different starting position) <br />
 <img src="https://user-images.githubusercontent.com/45295406/213926048-896ff3e2-741c-483b-89e6-2c7d025c984e.png" width="400" height="400"/>
 
-## Trace <br />
+### Trace <br />
 Fig. shows the trace which is the value of a chosen parameter (here MQE A ) at each step. It can be seen that at first, the chains have different traces but after a thousand steps, they start to stabilise and oscillates around a very similar value, indicating that the chain converged and a stationary state was achieved. <br />
 
 <img src="https://user-images.githubusercontent.com/45295406/213926271-c8ae49c6-4ee3-45d5-a377-79e959ffdc4a.png" width="400" height="400"/>
 
-## AcceptanceProbability Batch <br />
+### AcceptanceProbability Batch <br />
 Fig. shows a mean value of acceptance probability (_A(θ^,θ)_) in an interval of
 5k steps (batched mean). This quantity is quite high at the beginning indicating the chain didn’t
 converge. When the chain gets close to the stationary state it starts to stabilise. Orange 
@@ -47,7 +47,7 @@ There are a few things you should be aware of when tunning
 * Study acceptance probability. If every step is accepted then the scale is too small, while if barely any step is getting accepted you might consider decreasing the step scale.
 ## Adaptive MCMC <br />
 
-## References <br />
+# References <br />
 [1] Kamil Thesis when is finished sorry blarb... <br />
 [2] https://asp-eurasipjournals.springeropen.com/track/pdf/10.1186/s13634-020-00675-6.pdf  <br />
 

@@ -38,13 +38,17 @@ stabilised fastest while blue and green are slowly catching up, but the red didn
 According to **[2]** (Section 3.2.1), the global step size should be equal to 2.38^2/N_params. Keep in mind this refers to the global step scale for a given covariance object like xsec covariance or detector covariance.
 
 ## Manual Tunning <br />
-This procedure is very tedious and requires intuition how a given parameter behaves. It is a bit of dark magic however skilled users should be able to tune it relatively fast compared with the non-skilled user. The process is as follows, you run the chain, run the diagnostic executable look at plots adjust the step scale then run again fit and the process repeats. Each time you should look at autocorrelations, traces, etc. (see discussion above). <br />
+This procedure is very tedious and requires intuition how a given parameter behaves. It is a bit of dark magic however skilled users should be able to tune it relatively fast compared with the non-skilled user. The process is as follows, you run the chain, run the diagnostic executable look at plots adjust the step scale then run again fit and the process repeats. Each time you should look at autocorrelations, traces, etc. (see discussion above). Another imprtant trick is not to run full fit. Rather than running 10M chain 200k might be enough. This depedn on number of parmeters and _Lag(n = ?)_ 
+ you are interested in. <br />
 
 There are a few things you should be aware of when tunning
 * Parameters with a broad range may have a higher step scale, while those with a narrow should have smaller ones to reduce the probability of going out of bounds.
 * Autocorelations should drop below 0.2 for _Lag(n = 10000)_. If it drops immediately then the step scale is too big.
 * Study trace, if is converging, exploring phase space fast enough. Exploring too fast is wrong.
 * Study acceptance probability. If every step is accepted then the scale is too small, while if barely any step is getting accepted you might consider decreasing the step scale.
+
+Last point is that data fit may requier differnet tunning than Asimov fit. Still if you tune for Asimov it should be easy to re-tune for a data fit. <br />
+
 ## Adaptive MCMC <br />
 
 # References <br />

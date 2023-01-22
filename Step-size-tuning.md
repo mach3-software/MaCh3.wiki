@@ -1,6 +1,6 @@
 # What is and why you need to know what step size tunning <br />
 It is good practice to run an MCMC diagnostic before looking at posterior distributions, although in most cases you will stumble on the need to diagnose after checking posteriors. If your posterior looks like this either you do have not enough steps or wrongly tune the chain.
-![image](https://user-images.githubusercontent.com/45295406/213859228-8dbf752d-8c3c-432a-a3d4-2fd33d0f1863.png){width=10%}
+![image](https://user-images.githubusercontent.com/45295406/213859228-8dbf752d-8c3c-432a-a3d4-2fd33d0f1863.png =x0.5)
 Before discussing step size tunning first we need to understand how a step is proposed.
 * Gaussian throw - random number drawn from Gauss distribution starting at the previous step multiplied with a spread equal to parameter error
 * Correlated throw - the proposed step for two correlated parameters should be more likely to change direction in the same way, hence we include correlation using the Cholesky matrix

@@ -17,7 +17,7 @@ problem. <br />
 
 If your autocorrelation looks like this you really should increase step size: <br />
 <img src="https://user-images.githubusercontent.com/45295406/213938757-ede5079b-dd6f-4beb-88a7-cd2525ef5805.png" width="400" height="400"/>
-Example of well-tuned step scale (colours represent chains which have different starting position) <br />
+Example of well-tuned step scale (colours represent chains which have different starting positions) <br />
 <img src="https://user-images.githubusercontent.com/45295406/213926048-896ff3e2-741c-483b-89e6-2c7d025c984e.png" width="400" height="400"/>
 
 ### Trace <br />
@@ -38,7 +38,7 @@ stabilised fastest while blue and green are slowly catching up, but the red didn
 According to **[2]** (Section 3.2.1), the global step size should be equal to 2.38^2/N_params. Keep in mind this refers to the global step scale for a given covariance object like xsec covariance or detector covariance.
 
 ## Manual Tunning <br />
-This procedure is very tedious and requires intuition how a given parameter behaves. It is a bit of dark magic however skilled users should be able to tune it relatively fast compared with the non-skilled user. The process is as follows, you run the chain, run the diagnostic executable look at plots adjust the step scale then run again fit and the process repeats. Each time you should look at autocorrelations, traces, etc. (see discussion above). Another imprtant trick is not to run full fit. Rather than running 10M chain 200k might be enough. This depedn on number of parmeters and _Lag(n = ?)_ 
+This procedure is very tedious and requires intuition of how a given parameter behaves. It is a bit of dark magic however skilled users should be able to tune it relatively fast compared with the non-skilled user. The process is as follows, you run the chain, run the diagnostic executable look at plots adjust the step scale then run again fit and the process repeats. Each time you should look at autocorrelations, traces, etc. (see discussion above). Another important trick is not to run full fit. Rather than running 10M chain 200k might be enough. This depends on number of parameters and _Lag(n = ?)_ 
  you are interested in. <br />
 
 There are a few things you should be aware of when tunning
@@ -47,9 +47,13 @@ There are a few things you should be aware of when tunning
 * Study trace, if is converging, exploring phase space fast enough. Exploring too fast is wrong.
 * Study acceptance probability. If every step is accepted then the scale is too small, while if barely any step is getting accepted you might consider decreasing the step scale.
 
-Last point is that data fit may requier differnet tunning than Asimov fit. Still if you tune for Asimov it should be easy to re-tune for a data fit. <br />
+The last point is that data fit may require a different tunning than the Asimov fit. Still, if you tune for Asimov it should be easy to re-tune for a data fit. <br />
 
 ## Adaptive MCMC <br />
+By default for correlate throws we use a prefit matrix, which doesn't fully capture all correlations. In adaptive MCMC we use a postfit covariance matrix for step proposal. This way space exploration is behaving smoother as for example highly correlated parameters (one which doesn't have initial correlations) are more likely to have steps proposed with the same direction. Crucial is to understand that this matrix is used **ONLY** for step proposal, penalty term calculation still used the prefit matrix. <br />
+
+To produce postfit matrix run fit and create a postfit covariance matrix (see `MCMCProcessor `class for help) use this matrix for throwing. Now step proposal should be better but still far from perfect. Run once again to create a matrix use a new matrix and repeat. You have to repeat until you are satisfied with the results for example smooth posterior distributions. This may be time-consuming but doesn't require much input from a human.
+
 
 # References <br />
 [1] Kamil Thesis when is finished sorry blarb... <br />

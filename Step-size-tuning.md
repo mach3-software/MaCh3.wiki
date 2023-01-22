@@ -1,6 +1,7 @@
 # What is and why you need to know what step size tunning <br />
-It is good practice to run an MCMC diagnostic before looking at posterior distributions, although in most cases you will stumble on the need to diagnose after checking posteriors. If your posterior looks like this either you do have not enough steps or wrongly tune the chain.
-<img src="https://user-images.githubusercontent.com/45295406/213859228-8dbf752d-8c3c-432a-a3d4-2fd33d0f1863.png" width="200" height="200"/>
+It is good practice to run an MCMC diagnostic before looking at posterior distributions, although in most cases you will stumble on the need to diagnose after checking posteriors. If your posterior looks like this either you do have not enough steps or wrongly tune the chain. <br />
+<img src="https://user-images.githubusercontent.com/45295406/213859228-8dbf752d-8c3c-432a-a3d4-2fd33d0f1863.png" width="400" height="400"/>
+
 Before discussing step size tunning first we need to understand how a step is proposed.
 * Gaussian throw - random number drawn from Gauss distribution starting at the previous step multiplied with a spread equal to parameter error
 * Correlated throw - the proposed step for two correlated parameters should be more likely to change direction in the same way, hence we include correlation using the Cholesky matrix
@@ -12,21 +13,22 @@ There are several plots worth studying for MCMC diagnostic you can find the exec
 ### Autocorealtions <br />
 we can study chain autocorrelation, which tells us how much particular steps are correlated. To test it, we introduce a variable __Lag(n)= corr(Xi, Xi−n)__ which tells us how much correlated are steps that are n steps apart, where i is the maximal considered distanced, here i = 25000. Fig. shows autocorrelations for studied chains since we want our steps to be more random, and less correlated to quickly converge. The rule of thumb is for autocorrelation to drop below 0.2 for _Lag(n = 10000)_, which in fact happens in our case. This isn’t a strict criterion so if
 sometimes autocorrelations drop slightly slower than the blue line in our Figure it’s not a
-problem.
-<img src="https://user-images.githubusercontent.com/45295406/213926048-896ff3e2-741c-483b-89e6-2c7d025c984e.png" width="200" height="200"/>
+problem. <br />
+
+<img src="https://user-images.githubusercontent.com/45295406/213926048-896ff3e2-741c-483b-89e6-2c7d025c984e.png" width="400" height="400"/>
 
 ## Trace <br />
-Fig.  shows the trace which is the value of a chosen parameter (here MQE A ) at each step. It can be seen that at first, the chains have different traces but after a thousand steps, they start to stabilise and oscillates around a very similar value, indicating that the chain converged and a stationary state was achieved.
+Fig.  shows the trace which is the value of a chosen parameter (here MQE A ) at each step. It can be seen that at first, the chains have different traces but after a thousand steps, they start to stabilise and oscillates around a very similar value, indicating that the chain converged and a stationary state was achieved. <br />
 
-<img src="https://user-images.githubusercontent.com/45295406/213926271-c8ae49c6-4ee3-45d5-a377-79e959ffdc4a.png" width="200" height="200"/>
+<img src="https://user-images.githubusercontent.com/45295406/213926271-c8ae49c6-4ee3-45d5-a377-79e959ffdc4a.png" width="400" height="400"/>
 
 ## AcceptanceProbability Batch <br />
 Fig. shows a mean value of acceptance probability (_A(θ^,θ)_) in an interval of
 5k steps (batched mean). This quantity is quite high at the beginning indicating the chain didn’t
 converge. When the chain gets close to the stationary state it starts to stabilise. Orange 
-stabilised fastest while blue and green are slowly catching up, but the red didn’t converge yet.
+stabilised fastest while blue and green are slowly catching up, but the red didn’t converge yet. <br />
 
-<img src="https://user-images.githubusercontent.com/45295406/213926134-2cecc97b-4e03-4b47-ad58-4cda0d2090ed.png" width="200" height="200"/>
+<img src="https://user-images.githubusercontent.com/45295406/213926134-2cecc97b-4e03-4b47-ad58-4cda0d2090ed.png" width="400" height="400"/>
 
 ## Global Step Scale <br />
 

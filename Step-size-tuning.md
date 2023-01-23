@@ -25,7 +25,7 @@ Fig. shows the trace which is the value of a chosen parameter at each step. It c
 <img src="https://user-images.githubusercontent.com/45295406/213926271-c8ae49c6-4ee3-45d5-a377-79e959ffdc4a.png" width="400" height="400"/>
 
 ### AcceptanceProbability Batch <br />
-Fig. shows a mean value of acceptance probability (_A(θ^,θ)_) in an interval of
+Fig. shows a mean value of acceptance probability (_A(θ',θ)_) in an interval of
 5k steps (batched mean). This quantity is quite high at the beginning indicating the chain didn’t
 converge. When the chain gets close to the stationary state it starts to stabilise. Orange 
 stabilised fastest while blue and green are slowly catching up, but the red didn’t converge yet. <br />

@@ -9,7 +9,7 @@ Before discussing step size tunning first we need to understand how a step is pr
 * Global step scale - user selected value same cor all parameters in a given covariance class. For example, the value is the same for all xsec-based parameters.
 
 ## MCMC diagnostic <br />
-There are several plots worth studying for MCMC diagnostic you can find the executables which produce them in the Diagnostics folder, while the text is based on **[1]**.
+There are several plots worth studying for MCMC diagnostic you can find the executables which produce them in the `Diagnostics` folder, while the text is based on **[1]**.
 ### Autocorealtions <br />
 we can study chain autocorrelation, which tells us how much particular steps are correlated. To test it, we introduce a variable _Lag(n)= corr(Xi, Xi−n)_ which tells us how much correlated are steps that are _n_ steps apart, where _i_ is the maximal considered distanced, here _i = 25000_. Fig. shows autocorrelations for studied chains since we want our steps to be more random, and less correlated to quickly converge. The rule of thumb is for autocorrelation to drop below 0.2 for _Lag(n = 10000)_. This isn’t a strict criterion so if sometimes autocorrelations drop slightly slower than the blue line in our Figure it’s not a problem. <br />
 
@@ -37,7 +37,7 @@ stabilised fastest while blue and green are slowly catching up, but the red didn
 According to **[2]** (Section 3.2.1), the global step size should be equal to 2.38^2/N_params. Keep in mind this refers to the global step scale for a given covariance object like xsec covariance or detector covariance.
 
 ## Manual Tunning <br />
-This procedure is very tedious and requires intuition of how a given parameter behaves. It is a bit of dark magic however skilled users should be able to tune it relatively fast compared with the non-skilled user. The process is as follows, you run the chain, run the diagnostic executable look at plots adjust the step scale then run again fit and the process repeats. Each time you should look at autocorrelations, traces, etc. (see discussion above). Another important trick is not to run full fit. Instead of running 10M chain, you might run 200k. Number of steps depends on number of parameters and _Lag(n = ?)_ you are interested in. <br />
+This procedure is very tedious and requires intuition of how a given parameter behaves. It is a bit of dark magic however skilled users should be able to tune it relatively fast compared with the non-skilled user. The process is as follows, you run the chain, run the `diagnostic` executable look at plots adjust the step scale then run again fit and the process repeats. Each time you should look at autocorrelations, traces, etc. (see discussion above). Another important trick is not to run full fit. Instead of running 10M chain, you might run 200k. Number of steps depends on number of parameters and _Lag(n = ?)_ you are interested in. <br />
 
 There are a few things you should be aware of when tunning:
 * Parameters with a broad range may have a higher step scale, while those with a narrow should have smaller ones to reduce the probability of going out of bounds.

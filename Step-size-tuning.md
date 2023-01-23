@@ -50,11 +50,20 @@ There are a few things you should be aware of when tunning:
 The last point is that data fit may require a different tuning than the Asimov fit. Still, if you tune for Asimov it should be easy to re-tune for a data fit. <br />
 
 ## Adaptive MCMC <br />
-By default for correlate throws we use a prefit matrix, which doesn't fully capture all correlations. In adaptive MCMC we use a postfit covariance matrix for step proposal. This way space exploration is behaving smoother as for example highly correlated parameters (one which doesn't have initial correlations) are more likely to have steps proposed with the same direction. Crucial is to understand that this matrix is used **ONLY** for step proposal, penalty term calculation still used the prefit matrix. <br />
+By default for correlated throws we use a prefit matrix, which doesn't fully capture all correlations. In adaptive MCMC we use a postfit covariance matrix for step proposal. This way space exploration behaves more smoothly for highly correlated parameters (one which don't have initial correlations) and are thus more likely to have steps proposed with the same direction. Crucially, this matrix is used **ONLY** for step proposal, the penalty term calculation still uses the prefit matrix. 
 
-To produce postfit matrix run fit and create a postfit covariance matrix (see `MCMCProcessor `class for help) use this matrix for throwing. Now step proposal should be better but still far from perfect. Therefore, run fit once again (remember to use the throw matrix from the previous fit) to create a matrix use a new matrix and repeat. You have to repeat until you are satisfied with the results for example smooth posterior distributions. This may be time-consuming but doesn't require much input from a human.
+To start doing this in MaCh3 you need access to the postfit covariance matrix. If you've forgotten to do this for the chain you're running or you want to try it for a chain you've already run you can use the code in `MCMCProcessor` to generate it from a completed chain. If, however, you've planned to do this in advance, all you need to do is turn on `PROCESS_MCMC` in the settings and the matrix will be automatically generated. It may also be helpful to enable `XSECONLYPOSTFIT=True` as this will limit the final generated covariance matrix to only use xsec parameters.
+
+To use this matrix you can then do the following (in the config)
+1. Set `USESEPARATEXSECTHROWMATRIX=True` (Currently this only really works for xsec parameters so this is a necessity)
+2. Set `XSECTHROWMATRIXFILE=<your new postfit matrix name>`
+3. Set `XSECTHROWMATRIXNAME="xsec_posterior_cov"`
+
+Repeat this every chain and you should have nicely working adaptive MCMC! 
 
 Similarly as for manual tunning here, as well data fit may require another tunning.
+
+Note: *The MaCh3 adaptive MCMC code currently converges somewhat slowly so may require a few million steps to start behaving nicely!* <br />
 
 # References <br />
 [1] Kamil Skwarczynski PhD thesis <br />

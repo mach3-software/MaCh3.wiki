@@ -32,6 +32,15 @@ stabilised fastest while blue and green are slowly catching up, but the red didn
 
 <img src="https://user-images.githubusercontent.com/45295406/213926134-2cecc97b-4e03-4b47-ad58-4cda0d2090ed.png" width="400" height="400"/>
 
+### R Hat <br />
+Usually, we run several chains which are later combined. There is a danger that not all chains will converge then using them will bias results. R hat is meant to estimate whether chains converged successfully or not. According to Gelman, you should calculate R hat for at least 4 chains and if R hat > 1.1 then it might indicate wrong chains convergence. Below you can find an example of chains which wrongly converged and one which successfully 
+
+Chains covnerged to different values
+![image](https://user-images.githubusercontent.com/45295406/219701548-da171c94-9fa6-4857-8e22-372e278b91dc.png)
+
+Successfuly converged chains
+![image](https://user-images.githubusercontent.com/45295406/219701496-abd8070c-616a-4637-ac64-4e1af14dd459.png)
+
 ## Global Step Scale <br />
 
 According to **[2]** (Section 3.2.1), the global step size should be equal to 2.38^2/N_params. Keep in mind this refers to the global step scale for a given covariance object like xsec covariance or detector covariance.

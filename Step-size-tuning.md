@@ -59,20 +59,25 @@ There are a few things you should be aware of when tunning:
 The last point is that data fit may require a different tuning than the Asimov fit. Still, if you tune for Asimov it should be easy to re-tune for a data fit. <br />
 
 ## Adaptive MCMC <br />
-By default for correlated throws we use a prefit matrix, which doesn't fully capture all correlations. In adaptive MCMC we use a postfit covariance matrix for step proposal. This way space exploration behaves more smoothly for highly correlated parameters (one which don't have initial correlations) and are thus more likely to have steps proposed with the same direction. Crucially, this matrix is used **ONLY** for step proposal, the penalty term calculation still uses the prefit matrix. 
+Step size tuning can be tedious, for some parameters (particularly Xsec + ND) we can use adaptive MCMC to speed up the process. Rather than throwing from the default covariance matrix we can instead propose throws from post-fit covariance matrix (which we constantly update)
 
-To start doing this in MaCh3 you need access to the postfit covariance matrix. If you've forgotten to do this for the chain you're running or you want to try it for a chain you've already run you can use the code in `MCMCProcessor` to generate it from a completed chain. If, however, you've planned to do this in advance, all you need to do is turn on `PROCESS_MCMC` in the settings and the matrix will be automatically generated. It may also be helpful to enable `XSECONLYPOSTFIT=True` as this will limit the final generated covariance matrix to only use xsec parameters.
+### Description of config instructions :
 
-To use this matrix you can then do the following (in the config)
-1. Set `USESEPARATEXSECTHROWMATRIX=True` (Currently this only really works for xsec parameters so this is a necessity)
-2. Set `XSECTHROWMATRIXFILE=<your new postfit matrix name>`
-3. Set `XSECTHROWMATRIXNAME="xsec_posterior_cov"`
+By default each option is of form [xsec, nd, sk, oscillation] (and right now doesn't work well for SK and oscillation parameters!)
 
-Repeat this every chain and you should have nicely working adaptive MCMC! 
+Setup instructions
+```
+USEADAPTIVE=[ False, False, False, False ] # For which parameters do we want to use adaptive step size tuning?
+ADAPTIONTHRESHOLDS=[10000, 1000000] #Lower threshold is the step number we start throwing from, upper the number we stop updating the matrix
+```
 
-Similarly as for manual tunning here, as well data fit may require another tunning.
-
-Note: *The MaCh3 adaptive MCMC code currently converges somewhat slowly so may require a few million steps to start behaving nicely!* <br />
+Because we might want to run this for long projects, it's useful to be able to load from an old chain [matrix is stored in your chain file
+```
+ADAPTIVEFILENAMES=["xsec_file", "nddet_file", "skdet_file, "osc_file"] # What is the name of the file the matrix is stored in
+ADAPTIVEMATRIXNAMES=["xsec_postfit_matrix", "nddet_postfit_matrix", "skdet_postfit_matrix", "osc_postfit_matrix"] # Name of the matrix in that file
+ADAPTIVEMEANNAMES=["xsec_mean_vec", "nddet_mean_vec", "skdet_mean_vec", "osc_mean_vec"] # Name of the vector storing the mean value for each parameter
+```
+[Note the mean value for each parameter is necessary to properly update the covariances but not used once we've finished throwing]
 
 # References <br />
 [1] Kamil Skwarczynski PhD thesis <br />

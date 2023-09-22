@@ -46,9 +46,6 @@ Geweke Diagnostic helps to define what burn it should it be. You should select b
 
 <img src="https://github.com/mach3-software/MaCh3/assets/45295406/61f6f86b-abda-489d-afbd-f758b7ecef27.png" width="400" height="400"/>
 
-
-![Geweke](https://github.com/mach3-software/MaCh3/assets/45295406/61f6f86b-abda-489d-afbd-f758b7ecef27)
-
 ## Global Step Scale <br />
 
 According to **[2]** (Section 3.2.1), the global step size should be equal to 2.38^2/N_params. Keep in mind this refers to the global step scale for a given covariance object like xsec covariance or detector covariance.

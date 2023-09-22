@@ -41,6 +41,12 @@ Chains covnerged to different values
 Successfuly converged chains
 <img src="https://user-images.githubusercontent.com/45295406/219701496-abd8070c-616a-4637-ac64-4e1af14dd459.png" width="400" height="400"/>
 
+### Geweke <br />
+Geweke Diagnostic helps to define what burn it should it be. You should select burn-in around 15% in this case as this is where distirbution stabilizes.
+
+<img src="https://github.com/mach3-software/MaCh3/assets/45295406/4861d542-da84-4b83-88c8-9465662cabe7.png" width="400" height="400"/>
+
+
 ## Global Step Scale <br />
 
 According to **[2]** (Section 3.2.1), the global step size should be equal to 2.38^2/N_params. Keep in mind this refers to the global step scale for a given covariance object like xsec covariance or detector covariance.

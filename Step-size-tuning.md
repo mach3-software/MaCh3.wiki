@@ -44,7 +44,7 @@ Successfuly converged chains
 ### Geweke <br />
 Geweke Diagnostic helps to define what burn it should it be. You should select burn-in around 15% in this case as this is where distirbution stabilizes.
 
-<img src="https://github.com/mach3-software/MaCh3/assets/45295406/4861d542-da84-4b83-88c8-9465662cabe7.png" width="400" height="400"/>
+<img src="https://github.com/mach3-software/MaCh3/assets/45295406/61f6f86b-abda-489d-afbd-f758b7ecef27.png" width="400" height="400"/>
 
 
 ![Geweke](https://github.com/mach3-software/MaCh3/assets/45295406/61f6f86b-abda-489d-afbd-f758b7ecef27)

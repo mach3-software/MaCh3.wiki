@@ -63,25 +63,37 @@ There are a few things you should be aware of when tunning:
 The last point is that data fit may require a different tuning than the Asimov fit. Still, if you tune for Asimov it should be easy to re-tune for a data fit. <br />
 
 ## Adaptive MCMC <br />
-Step size tuning can be tedious, for some parameters (particularly Xsec + ND) we can use adaptive MCMC to speed up the process. Rather than throwing from the default covariance matrix we can instead propose throws from post-fit covariance matrix (which we constantly update)
+Hopefully by this point you've realised that step size tuning is
+1. Hard
+2. Tedious
 
-### Description of config instructions :
+Thankfully we can automate it! It turns out that, provided you Markov chain satisfies the Markov chain central limit theorem [3] it's optimal to propose steps from the posterior covariance matrix (multiplied by a scale factor). 
 
-By default each option is of form [xsec, nd, sk, oscillation] (and right now doesn't work well for SK and oscillation parameters!)
+Using this in MaCh3 is relatively simple and can be done using the config option
+```
+ADAPTIVE_CONFIG="/path/to/config"
+```
+The config then has the following options
+```Yaml
+['GlobalSettings']
+UseExternalMatrix    : [Bool] Do we want to use the matrix from an external file?
+AdaptionStart        : [int]  At what step do we start throwing from the posterior matrix
+FixMatrixStep        : [int]  At what step do we fix the matrix we're throwing from
+NStepsBetweenUpdates : [int]  How frequently do we update our throw matrix->posterior covariance
+BurnInSteps          : [int]  At what step do we start updating our posterior covariance?
 
-Setup instructions
-```
-USEADAPTIVE=[ False, False, False, False ] # For which parameters do we want to use adaptive step size tuning?
-ADAPTIONTHRESHOLDS=[10000, 1000000] #Lower threshold is the step number we start throwing from, upper the number we stop updating the matrix
-```
+[CovarianceSettings.'Matrix Name'] ('Matrix Name'={'Xsec', 'Osc',...})
+    UseAdaptive      : [bool]           Do we want to adapt this setting?
+    ParameterBlocks  : List[List[int]]  Indices for blocks that adapt together 
+  
+    # These are only relevant if you want to throw from an external matrix
+    MatrixFileName   : [str]            Name of file with external matrix
+    MatrixName       : [str]            Name of external matrix
+    MeansName.       : [str]            Name of external means [only necessary if you plan to continue updating the matrix]
 
-Because we might want to run this for long projects, it's useful to be able to load from an old chain [matrix is stored in your chain file
 ```
-ADAPTIVEFILENAMES=["xsec_file", "nddet_file", "skdet_file, "osc_file"] # What is the name of the file the matrix is stored in
-ADAPTIVEMATRIXNAMES=["xsec_postfit_matrix", "nddet_postfit_matrix", "skdet_postfit_matrix", "osc_postfit_matrix"] # Name of the matrix in that file
-ADAPTIVEMEANNAMES=["xsec_mean_vec", "nddet_mean_vec", "skdet_mean_vec", "osc_mean_vec"] # Name of the vector storing the mean value for each parameter
-```
-[Note the mean value for each parameter is necessary to properly update the covariances but not used once we've finished throwing]
+Adaptive step size tuning is still a little bit fiddly but for xsec+ND parameters seems to do a fairly good job
+
 
 # References <br />
 [1] Kamil Skwarczynski PhD thesis <br />

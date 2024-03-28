@@ -1,11 +1,13 @@
-There are three types of sysmtatic within MaCh3 framewrok:
+Most of implemenation is being handled via config which is being passed to the covariance obejct. It contains informaiton like name of parameter, prior value pror error and type of systematic. There are three types of sysmtatic within MaCh3 framewrok:
 <ol>
 <li> Splines  </li>
 <li> Normalisation </li>
 <li> Function </li>
 </ol>
 
+
 ## Splines  
+Splines are being handled via dedicated spline class. Most imprtatn thing is to ensure correct name of spline which will be loaded via input file.
 ```
 - Systematic:
     DetID: 985

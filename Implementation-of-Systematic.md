@@ -35,8 +35,9 @@ Splines are being handled via dedicated spline class. Most imprtatn thing is to 
     Type: Spline
 ```
 ## Normalisation 
-```
 Implementaion of these relies on _KinematicCuts_. Based on which event is affected by a given norm param or not.
+
+```
 - Systematic:
     DetID: 985
     Error: 0.11

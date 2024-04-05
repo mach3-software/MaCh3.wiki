@@ -36,6 +36,7 @@ Splines are being handled via dedicated spline class. Most imprtatn thing is to 
 ```
 ## Normalisation 
 ```
+Implementaion of these relies on _KinematicCuts_. Based on which event is affected by a given norm param or not.
 - Systematic:
     DetID: 985
     Error: 0.11
@@ -62,6 +63,7 @@ Splines are being handled via dedicated spline class. Most imprtatn thing is to 
     Type: Norm
 ```
 ## Functional
+These need to be implemented in experiment specyfic SamplePDF via _CalcXsecWeightFunc_.
 ```
 - Systematic:
     DetID: 1

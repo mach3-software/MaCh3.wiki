@@ -1,0 +1,1 @@
+Manager class is dealing with handling configs

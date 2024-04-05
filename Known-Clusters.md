@@ -1,0 +1,19 @@
+## Centrum Informacyjne Świerk (CIS), Warsaw Cluster
+```
+source /mnt/opt/spack/0.20/share/spack/setup-env.sh
+spack load gcc@8.5.0%gcc@=8.5.0
+spack load cmake@3.26.3%gcc@=8.5.0
+spack load python@3.8.12%gcc@=8.5.0
+spack load binutils@2.30%gcc@=8.5.0
+spack load vdt@0.4.3
+spack load git
+spack load imake
+spack load makedepend
+spack load xz@5.4.1%gcc@=8.5.0 #This holds LZMA
+spack load libxpm@3.5.12%gcc@=8.5.0
+spack load ncurses@6.4%gcc@8.5.0
+spack load davix@0.8.1%gcc@8.5.0
+spack load openssl@1.1.1t%gcc@=8.5.0
+source /mnt/home/share/t2k/kskwarczynski/CERN_ROOT/root-6.24.08/build_root/bin/thisroot.sh
+export LD_LIBRARY_PATH=/mnt/opt/spack/0.20/opt/spack/linux-centos7-ivybridge/gcc-8.5.0/vdt-0.4.3-s6mhw6a6pl7zdfbnaekxl5ad3x7jayvn/lib:$LD_LIBRARY_PATH
+```

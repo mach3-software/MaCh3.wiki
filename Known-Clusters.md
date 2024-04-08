@@ -21,4 +21,13 @@ On GPU nodes
 ```
 export CUDAPATH=/usr/local/cuda-11.4
 ```
+
+## lxplus
+Works with default configuration:
+```
+System: Red Hat Enterprise Linux 9.3 
+GCC:    11.4.1
+CMake:  3.20.2
+ROOT:   6.30/04
+```
 ## Your Cluster?

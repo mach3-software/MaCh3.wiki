@@ -22,7 +22,7 @@ On GPU nodes
 export CUDAPATH=/usr/local/cuda-11.4
 ```
 
-## lxplus
+## LXPLUS, CERN Cluster
 Works with default configuration:
 ```
 System: Red Hat Enterprise Linux 9.3 

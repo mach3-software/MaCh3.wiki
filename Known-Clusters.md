@@ -1,4 +1,4 @@
-## Centrum Informacyjne Świerk (CIS), Warsaw Cluster
+## Centrum Informatyczne Świerk (CIS), Warsaw Cluster
 ![image](https://github.com/mach3-software/MaCh3/assets/45295406/9c8b2900-d3c2-4a04-a6a5-99ff2c7d10b0)
 
 ```

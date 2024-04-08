@@ -7,8 +7,13 @@ Each experiment will need to create a samplePDF experiment class which inherits 
 The samplePDFFDBase class is a virtual object and cannot be initialised on its own due to it having several pure virtual functions. It is these virtual functions which must be implemented in the experiment samplePDFFDBase class. Below is a list of the pure virtual functions that exist in the [samplePDFFDBase.h](https://github.com/mach3-software/MaCh3/blob/develop/samplePDF/samplePDFFDBase.h) file.
 
 `virtual void SetupWeightPointers() = 0;`
+
 `// Calculate the norm weight for a given event`
+
 `virtual double CalcXsecWeightFunc(int iSample, int iEvent) = 0;`
+
 `virtual double ReturnKinematicParameter(std::string KinematicParamter, int iSample, int iEvent) = 0;`
+
 `virtual double ReturnKinematicParameter(double KinematicVariable, int iSample, int iEvent) = 0;`
+
 `virtual std::vector<double> ReturnKinematicParameterBinning(std::string KinematicParameter) = 0;`

@@ -31,4 +31,6 @@ GCC:    11.4.1
 CMake:  3.20.2
 ROOT:   6.30/04
 ```
+![image](https://github.com/mach3-software/MaCh3/assets/45295406/1fb468ab-c923-4869-8225-d5ae2473aeb3)
+
 ## Your Cluster?

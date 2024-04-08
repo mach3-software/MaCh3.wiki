@@ -1,4 +1,6 @@
 ## Centrum Informacyjne Świerk (CIS), Warsaw Cluster
+![image](https://github.com/mach3-software/MaCh3/assets/45295406/9c8b2900-d3c2-4a04-a6a5-99ff2c7d10b0)
+
 ```
 source /mnt/opt/spack/0.20/share/spack/setup-env.sh
 spack load gcc@8.5.0%gcc@=8.5.0
@@ -21,9 +23,10 @@ On GPU nodes
 ```
 export CUDAPATH=/usr/local/cuda-11.4
 ```
-![image](https://github.com/mach3-software/MaCh3/assets/45295406/9c8b2900-d3c2-4a04-a6a5-99ff2c7d10b0)
 
 ## LXPLUS, CERN Cluster
+![image](https://github.com/mach3-software/MaCh3/assets/45295406/1fb468ab-c923-4869-8225-d5ae2473aeb3)
+
 Works with default configuration:
 ```
 System: Red Hat Enterprise Linux 9.3 
@@ -31,6 +34,5 @@ GCC:    11.4.1
 CMake:  3.20.2
 ROOT:   6.30/04
 ```
-![image](https://github.com/mach3-software/MaCh3/assets/45295406/1fb468ab-c923-4869-8225-d5ae2473aeb3)
 
 ## Your Cluster?

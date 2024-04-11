@@ -35,4 +35,18 @@ CMake:  3.20.2
 ROOT:   6.30/04
 ```
 
+## Cedar, Digital Research Alliance of Canada
+![image](https://github.com/mach3-software/MaCh3/assets/45295406/bfd11868-31b2-4f71-82d5-c4503c919434)
+Only need
+```
+module load root
+```
+Then configuration looks like:
+```
+System: CentOS Linux 7
+GCC:    12.3.1
+CMake:  3.27.7
+ROOT:   6.28/06 
+```
+
 ## Your Cluster?

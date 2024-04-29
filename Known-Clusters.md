@@ -8,7 +8,7 @@ spack load cmake@3.26.3%gcc@=8.5.0
 spack load python@3.8.12%gcc@=8.5.0
 spack load binutils@2.30%gcc@=8.5.0
 spack load vdt@0.4.3
-spack load git
+spack load git@2.40.0%gcc@=8.5.0
 spack load imake
 spack load makedepend
 spack load xz@5.4.1%gcc@=8.5.0 #This holds LZMA

@@ -1,3 +1,9 @@
 Welcome to the MaCh3 wiki!
 
 Visit the links on the right to see the docs about the library.
+
+## Local wiki
+In order to edit the wiki locally instead that from the web interface this just clone it's repo (it's separate from the code one):
+```
+git clone https://github.com/mach3-software/MaCh3.wiki.git
+```

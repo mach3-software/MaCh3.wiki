@@ -1,1 +1,1 @@
-MaCh3
+The MaCh3 Collaboration

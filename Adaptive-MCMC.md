@@ -22,7 +22,7 @@ In order to ensure a "valid" fit, adaption should be stopped at some point! You 
 As with all MCMC, the first step is to check your traces and auto-correlations. For AMCMC you expect the trace to get increasingly good as the chain goes on! Auto-correlations should be checked for a chain post-adaption since checking this with adapting steps can lead to some false-positive results simply because the chain is not ergodic. Additionally, for long Asimov chains, one can look at the posteriors and check that they seem sensible and converge to the correct values.
 
 ### When Does This Fail?
-So far it seems that AMCMC fails for multi-modal and cyclical parameters i.e. oscillations (and anything correlated with them like detector parameters). This can result in chains that converge to slightly incorrect results as in the following figure.
+So far it seems that AMCMC fails for multi-modal and cyclical parameters i.e. oscillations (and anything correlated with them like detector parameters). This can result in chains that converge to entirely incorrect results as in the following figure.
 
 ![image](https://github.com/user-attachments/assets/27663413-7b4f-499e-b76a-f76e1aa01ac4)
 

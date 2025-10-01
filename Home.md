@@ -10,3 +10,6 @@ In order to edit the wiki locally instead that from the web interface this just 
 ```
 git clone https://github.com/mach3-software/MaCh3.wiki.git
 ```
+
+## Fun first steps with MCMC
+https://chi-feng.github.io/mcmc-demo/app.html?algorithm=RandomWalkMH&target=banana

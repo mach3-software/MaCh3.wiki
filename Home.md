@@ -1,17 +1,11 @@
 UserGuide {#UserGuide}
 =======================
-Welcome to the **MaCh3 wiki**!
+Welcome to the **MaCh3 User Guide**!
 
-Visit the links on the right to see the docs about the library.
-
-## Licensing
-The MaCh3 Library is licensed under the [BSD-3 license](https://github.com/mach3-software/MaCh3/blob/develop/LICENSE.txt).
-
-## Local wiki
-In order to edit the wiki locally instead that from the web interface this just clone it's repo (it's separate from the code one):
-```
-git clone https://github.com/mach3-software/MaCh3.wiki.git
-```
+Hover over User Guide to unroll more options and learn basics about MCMC.
 
 ## Fun first steps with MCMC
-https://chi-feng.github.io/mcmc-demo/app.html?algorithm=RandomWalkMH&target=banana
+MCMC is a very popular method, here is a list of useful links to get better understanding:
+* https://chi-feng.github.io/mcmc-demo/app.html?algorithm=RandomWalkMH&target=banana
+* https://www.stat.auckland.ac.nz/~fewster/325/notes/ch9.pdf
+* https://langvillea.people.charleston.edu/MCapps7.pdf
